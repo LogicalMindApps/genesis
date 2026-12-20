@@ -1,0 +1,50 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /var/www/agent-panel/backend/scripts/hooks/memory-hooks.js prompt",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /var/www/agent-panel/backend/scripts/hooks/memory-hooks.js pre-edit",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Read|Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /var/www/agent-panel/backend/scripts/hooks/memory-hooks.js post-tool",
+            "timeout": 20
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node /var/www/agent-panel/backend/scripts/hooks/memory-hooks.js stop",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}
